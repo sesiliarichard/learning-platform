@@ -135,11 +135,9 @@
     <button class="lo-btn" onclick="handleLogout()" aria-label="Logout">
   <i class="fas fa-sign-out-alt"></i>
 </button>
-</aside>  
+</div>
+</aside>
 
-<button class="mob-btn" id="mobBtn" aria-label="Open menu">
-  <i class="fas fa-bars"></i>
-</button>
 
 <main class="mn">
   <header class="topbar">
@@ -1223,7 +1221,43 @@ window.loadTeacherAnnouncementsUI = async function() {
         });
     });
 
-    console.log('✅ Teacher sidebar collapse fix applied');
+      console.log('✅ Teacher sidebar collapse fix applied');
+})();
+
+(function initMobileSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sbOverlay');
+    if (!sidebar) return;
+
+    const isMobile = () => window.matchMedia('(max-width: 900px)').matches;
+
+    function setOpen(open) {
+        sidebar.classList.toggle('open', open);
+        if (overlay) overlay.classList.toggle('open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+        const icon = document.querySelector('#mobileSidebarToggle i');
+        if (icon) icon.className = open ? 'fas fa-times' : 'fas fa-bars';
+    }
+
+    document.addEventListener('click', function (e) {
+        if (!isMobile()) return;
+
+        if (e.target.closest('#mobileSidebarToggle')) {
+            e.preventDefault();
+            e.stopPropagation();
+            setOpen(!sidebar.classList.contains('open'));
+            return;
+        }
+        if (e.target.closest('#sbOverlay')) {
+            setOpen(false);
+            return;
+        }
+        if (e.target.closest('.nl') && sidebar.classList.contains('open')) {
+            setOpen(false);
+        }
+    }, true);
+
+    window.addEventListener('resize', () => { if (!isMobile()) setOpen(false); });
 })();
 
 </script>

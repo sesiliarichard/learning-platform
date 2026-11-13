@@ -233,7 +233,7 @@ if (!T && tpl && tpl.startsWith('custom-')) {
         T = {
             bg1:          customTplData.bg_color      || '#1e1b4b',
             bg2:          customTplData.accent_color  || '#312e81',
-            borderColor:  customTplData.border_color  || null,
+            borderColor:  ({ gold:'#ffd700', white:'rgba(255,255,255,0.6)', accent: customTplData.accent_color, none:null })[customTplData.border_style || 'gold'] || null,
             innerBorder:  customTplData.accent_color  || 'rgba(255,255,255,0.2)',
             titleColor:   customTplData.title_color   || '#ffffff',
             nameColor:    customTplData.name_color    || '#ffffff',
@@ -347,6 +347,7 @@ if (!T) T = themes.classic;
     ctx.textAlign = 'center';
     ctx.letterSpacing = '4px';
     ctx.fillText('ASAI  —  AFRICAN SCHOOL OF AI', cx, 196);
+    ctx.letterSpacing = '0px';
 
     // ── TITLE ──
     ctx.fillStyle = T.titleColor;
@@ -820,8 +821,12 @@ async function confirmApprove(studentId, studentName, email, sendNow, certNumber
         if (sendNow) {
             // Generate the certificate PNG to embed/attach in email
             const certPng = await _renderCertificateCanvas(studentName, usedNum, usedTpl);
-            await _sendCertEmail({ studentName, email, courseName, certNumber: usedNum, certPng });
-            _toast(`🎓 Certificate approved & sent to ${studentName}!`);
+                       const emailRes = await _sendCertEmail({ studentName, email, courseName, certNumber: usedNum, certPng });
+            if (emailRes.ok) {
+                _toast(`🎓 Certificate approved & sent to ${studentName}!`);
+            } else {
+                _toast(`Approved, but the email failed: ${emailRes.error}`, 'error');
+            }
         } else {
             _toast(`✅ Certificate approved for ${studentName}. Click "Send to Student" when ready.`);
         }
@@ -871,13 +876,17 @@ async function publishApprovedCert(certId, studentName, email, certNumber, templ
     }
 
     const certPng = await _renderCertificateCanvas(studentName, actualCertNumber, actualTemplate);
-    await _sendCertEmail({
+     const emailRes = await _sendCertEmail({
         studentName, email,
         courseName:  'ASAI Full Program Certificate',
         certNumber:  actualCertNumber || '',
         certPng,
     });
-    _toast(`🎓 Certificate sent to ${studentName}!`);
+    if (emailRes.ok) {
+        _toast(`🎓 Certificate sent to ${studentName}!`);
+    } else {
+        _toast(`Certificate published, but the email to ${email} failed: ${emailRes.error}`, 'error');
+    }
     await loadEligibleStudents();
     await loadIssuedCerts();
 }
@@ -887,6 +896,34 @@ async function publishApprovedCert(certId, studentName, email, certNumber, templ
 // EMAIL — sends Supabase Edge Function with PNG data
 // ============================================================
 async function _sendCertEmail({ studentName, email, courseName, certNumber, certPng }) {
+    try {
+        const db = getCertDB();
+        const { data, error } = await db.functions.invoke('send-certificate-email', {
+            body: {
+                to: email,
+                studentName,
+                courseName: courseName || 'ASAI Full Program Certificate',
+                certNumber,
+                issuedDate: new Date().toLocaleDateString('en-US', { month:'long', day:'numeric', year:'numeric' }),
+                certPngBase64: certPng,
+            },
+        });
+        if (error) {
+            let msg = error.message;
+            try { const b = await error.context.json(); if (b?.error) msg = b.error; } catch (_) {}
+            console.error('❌ Email failed:', msg);
+            return { ok: false, error: msg };
+        }
+        if (data?.error) return { ok: false, error: data.error };
+        console.log('✅ Email sent:', data);
+        return { ok: true };
+    } catch (err) {
+        console.error('❌ Email error:', err.message);
+        return { ok: false, error: err.message };
+    }
+}
+
+async function _sendCertEmailOld({ studentName, email, courseName, certNumber, certPng }) {
     try {
         const db = getCertDB();
         const { data: { session } } = await db.auth.getSession();
