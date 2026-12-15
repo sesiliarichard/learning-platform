@@ -19,11 +19,21 @@
     };
     var LEAD = 'An anthology by fellows of the inaugural cohort of the African Women School of AI, on what AI looks like when it is built from the lived experience of African women.';
     var INTRO = [
-      'Algorithms from the Ground Up: Decolonial and Feminist Interventions brings together the reflections, research and experiences of fellows from the inaugural cohort of the African Women School of AI. It asks what artificial intelligence would look like if its foundations were shaped by the lived experiences, knowledge systems, histories and aspirations of African women.',
-      'Across eleven chapters, contributors write about agriculture, climate resilience, health, geospatial intelligence, wildlife conservation, intellectual property, language inclusion, digital education and gender-based violence. Each begins with the people, places and experiences that shaped the questions behind the technical work.',
-      'Curation and editorial: Rebecca Ryakitimbo. Coordination: Abigail Emanuel. Design and illustration: Rolland Matafu. Contributing authors: fellows of the African Women School of AI.',
-      'The anthology is published by the African Women School of AI (ASAI), a Pan-African learning community of feminist technologists and an initiative of Core23Lab and KSGen, under Nyakinywa House. The inaugural cohort was sponsored by Mozilla Common Voice.'
-    ];
+        '> What would artificial intelligence look like if its foundations were shaped by the lived experiences, knowledge systems and aspirations of African women?',
+        'It is a question that has stayed with us from the beginning, and today we are honoured to present the response of the fellows of the inaugural cohort of the African Women School of AI (ASAI): Algorithms from the Ground Up: Decolonial and Feminist Interventions.',
+        'For too long, the global conversation about artificial intelligence has cast Africa as a place of implementation, a source of data, or a continent expected to catch up with progress defined elsewhere. African women are often spoken about, counted and categorised, yet their ideas, technical practice and visions of the future remain poorly documented. This anthology is our intervention in that story.',
+        'When we conceived ASAI, an initiative of Core23Lab and KSGen, we did not want only another space for technical training. We wanted a place where African women could engage with AI critically, technically and imaginatively, learning to build while questioning the power structures that shape what is built, and for whom.',
+        'In 2025, twenty-eight women from across Africa registered for the inaugural fellowship, and fourteen completed the four months, from Kenya, Nigeria, DR Congo, Malawi, South Africa and Uganda. Others had to step away because of demanding academic and work schedules and unstable conditions in conflict-affected regions, and we honour them too. Those who stayed met online every Tuesday and Friday afternoon and worked through eight modules, from Python basics, data analysis and machine learning to communication and business fundamentals, supported by mentorship and hands-on projects. Mozilla Common Voice sponsored the cohort.',
+        'The work then travelled into a wider room. At the Gendering AI Conference 2025, fellows and mentors alike presented their research and projects to practitioners, potential collaborators and funders, with the fellows’ participation supported by IDRC through the Global Center for AI Governance. This anthology is the next chapter: a record of where their thinking has gone since.',
+        'Eleven contributors from six countries, Tanzania, Kenya, Malawi, Uganda, the Democratic Republic of Congo and Nigeria, begin from a common point of departure, the places and relationships that formed them. Before the datasets, the methodologies and the technical interventions, there were communities, mothers, classrooms and landscapes that gave rise to the questions they would later bring to their work. From that ground, their writing extends across health, agriculture, climate, urban life, language, law and conservation, and three themes bind it together.',
+        'The decolonial perspectives. These chapters question the hierarchies of knowledge that favour certain places, languages and ways of knowing while pushing others to the margins. They refuse to treat African contexts as places to deploy technology designed elsewhere, and ask what it means to build from local realities, languages and knowledge.',
+        'The feminist interventions, where the questions are about power. Whose labour is made invisible? Whose experiences are missing from the data? Whose safety is at risk? And who decides what technological progress means? The contributors show how gaps in data become gaps in care, access and protection, especially for women.',
+        'The ground-up practice: work that begins in lived experience, on farms, in classrooms, clinics and communities, and builds technology from there. These are not abstract proposals. They are tools, models and programmes shaped by the people they are meant to serve.',
+        'Our curator and editor, Rebecca Ryakitimbo, frames the collection as both a record and an invitation: an emerging archive of African women’s thinking, research and technological practice for future generations to encounter, contest and build upon. The fellows do not claim a singular definition of African AI, and that plurality is itself a source of intellectual richness. We have chosen to publish under a Creative Commons licence (CC BY-NC-SA 4.0), permitting the work to be shared, translated and adapted for non-commercial purposes, a decision grounded in knowledge sovereignty and in the recognition of African women’s intellectual and creative labour.',
+        'In this sense, the anthology is the mission of ASAI. We exist to equip and empower the next generation of African women leaders in AI, organisers, speakers, builders and researchers, with the skills, networks and opportunities to shape AI that works for everyone. Our vision is to be the leading movement of women in Africa redefining the future of AI through leadership, expertise and advocacy for inclusivity. These eleven fellows embody that aspiration beyond the classroom: women who do not wait for technology to be conferred upon them, but who write, build and lead the conversation themselves.',
+        'We want this to be a celebration of the authors and an amplification of their voices. The eleven contributors are Doreen Luhanga, Chinatu Anyanwu, Mary Kama, Jacqueline Jijide, Chidimma Frances, Nwajiunor Edgar-Odurombi, Judith Kavira, Khatali Anne, Kevin Ziyada Aseru, Abigail Emanuel and Ifeoma Quinette Anugwa, and each is introduced in full in the Contributors section below.',
+        'To our eleven contributors: Thank you for trusting us with your stories. The future of AI is not predetermined. It is something we can question, negotiate and reimagine together, and you have already begun.'
+      ];
     var THEMES = [
       { icon: 'globe', title: 'Decolonial perspectives', text: 'Questioning the hierarchies of knowledge that favour some places, languages and ways of knowing, and moving beyond treating African contexts as places to deploy technology designed elsewhere.' },
       { icon: 'fist', title: 'Feminist interventions', text: 'Asking whose labour is made invisible, whose experiences are missing from datasets, whose safety is at risk and who decides what technological progress means.' },
@@ -81,7 +91,29 @@
     }
   
     $('lead').textContent = LEAD;
-    $('aboutText').innerHTML = INTRO.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    /* about text with read more / read less */
+var SHOW_FIRST = 4; // blocks visible before "Read more" (quote + 3 paragraphs)
+$('aboutText').innerHTML =
+  '<div class="about-body" id="aboutBody">' +
+  INTRO.map(function (p, i) {
+    if (p.charAt(0) === '>') {
+      return '<blockquote class="pull">' + esc(p.slice(1).trim()) + '</blockquote>';
+    }
+    var cls = i >= SHOW_FIRST ? 'more' : (i === SHOW_FIRST - 1 ? 'fade' : '');
+    return '<p class="' + cls + '">' + esc(p) + '</p>';
+  }).join('') +
+  '</div>' +
+  '<button type="button" class="more-btn" id="moreBtn" aria-expanded="false" aria-controls="aboutBody">' +
+  '<span>Read more</span><svg class="i"><use href="#i-arrow"/></svg></button>';
+
+var moreBtn = $('moreBtn'), aboutBody = $('aboutBody');
+moreBtn.addEventListener('click', function () {
+  var open = aboutBody.classList.toggle('open');
+  moreBtn.classList.toggle('open', open);
+  moreBtn.setAttribute('aria-expanded', open);
+  moreBtn.firstChild.textContent = open ? 'Read less' : 'Read more';
+  if (!open) $('about').scrollIntoView({ behavior: 'smooth' });
+});
     var facts = [['Title', CONFIG.title], ['Subtitle', CONFIG.subtitle], ['Edition', CONFIG.edition], ['Publisher', CONFIG.publisher], ['Year', CONFIG.year], ['Editors', CONFIG.editors], ['Pages', CONFIG.pages], ['Format', CONFIG.format], ['ISBN', CONFIG.isbn], ['DOI', CONFIG.doi], ['Licence', CONFIG.license]];
     $('facts').innerHTML = facts.filter(function (f) { return f[1]; }).map(function (f) { return '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>'; }).join('');
     $('themeGrid').innerHTML = THEMES.map(function (t) { return '<article class="theme"><svg class="i"><use href="#i-' + t.icon + '"/></svg><b>' + esc(t.title) + '</b><span>' + esc(t.text) + '</span></article>'; }).join('');

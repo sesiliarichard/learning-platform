@@ -1095,22 +1095,7 @@
      border-radius: 50%; 
      padding: 3px; 
     }
-    /* about: balance the details card with the text column */
-.about { 
-  align-items: stretch;
- }
-.facts { 
-  display: flex; 
-  flex-direction: column; 
-}
-.facts dl { 
-  flex: 1; 
-  grid-auto-rows: 1fr;
- }
-.facts dd { 
-  display: flex; 
-  align-items: center;
- }
+
  #aboutText p:last-child { 
   margin-bottom: 0; 
 }
@@ -1124,3 +1109,54 @@
   object-fit: cover; 
   display: block; 
 }
+/* about: pull quote */
+.about .pull {
+    margin: 0 0 20px;
+    padding: 4px 0 4px 20px;
+    border-left: 3px solid var(--gold);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1.35;
+    color: var(--forest-2);
+    max-width: 34ch;
+  }
+  
+  /* about: read more / read less */
+  .about-body .more { display: none; }
+  .about-body.open .more { display: block; }
+  .about-body:not(.open) .fade { position: relative; }
+  .about-body:not(.open) .fade::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 60px;
+    background: linear-gradient(transparent, var(--paper));
+    pointer-events: none;
+  }
+  .more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    height: 40px;
+    padding: 0 18px;
+    border: 1px solid var(--forest);
+    border-radius: 3px;
+    background: rgba(255,255,255,.55);
+    color: var(--forest);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .more-btn:hover { background: #fff; }
+  .more-btn .i { width: 16px; height: 16px; transition: transform .2s; }
+  .more-btn.open .i { transform: rotate(90deg); }
+  
+  /* about: details card stays in view beside the long text */
+  .about { align-items: start; }
+  .facts { position: sticky; top: 100px; }
+  @media (max-width: 860px) {
+    .facts { position: static; }
+  }
