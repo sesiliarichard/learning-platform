@@ -97,7 +97,7 @@
       var tag = p.ph ? '<span class="tag soft">Placeholder</span>' : (isEditor ? '<span class="tag green">Editor</span>' : '');
       var body = '<h3>' + esc(p.name) + '</h3><p class="by">' + esc(p.role || '') + '</p>' + (!isEditor && p.chapter ? '<p class="ch">' + esc(p.chapter) + '</p>' : '');
       return '<article class="card ' + (isEditor ? '' : 'person ') + 'v' + (i % 4) + '" data-q="' + esc((p.name + ' ' + (p.role || '') + ' ' + (p.chapter || '')).toLowerCase()) + '">' + tag +
-        '<div class="av"' + (PHOTOS[p.name] ? '' : ' aria-hidden="true"') + '>' + (PHOTOS[p.name] ? '<img src="' + esc(PHOTOS[p.name]) + '" alt="' + esc(p.name) + '" width="66" height="66" loading="lazy" decoding="async">' : esc(initials(p.name))) + '</div>' + (isEditor ? '<div>' + body + '</div>' : body) + '</article>';
+        '<div class="av"' + (PHOTOS[p.name] ? '' : ' aria-hidden="true"') + '>' + (PHOTOS[p.name] ? '<img src="' + esc('/.netlify/images?url=' + encodeURIComponent('/anthology/' + PHOTOS[p.name]) + '&w=132&h=132&fit=cover&position=top&fm=webp&q=80') + '" alt="' + esc(p.name) + '" width="66" height="66" loading="lazy" decoding="async">' : esc(initials(p.name))) + '</div>' + (isEditor ? '<div>' + body + '</div>' : body) + '</article>';
     }
     $('editors').innerHTML = EDITORS.map(function (p, i) { return person(p, i, true); }).join('');
     $('people').innerHTML = AUTHORS.map(function (p, i) { return person(p, i, false); }).join('');
