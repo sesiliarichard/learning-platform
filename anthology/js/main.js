@@ -4,7 +4,7 @@
       title: 'Algorithms from the Ground Up',
       subtitle: 'Decolonial and Feminist Interventions',
       edition: 'First Edition',
-      publisher: 'African Women School of AI (ASAI)',
+      publisher: 'Kuza STEAM Generation (KSGen)',
       format: 'PDF',
       editors: 'Rebecca Ryakitimbo (Curator and Editor)',
       year: '2026',
@@ -31,7 +31,7 @@
         'The ground-up practice: work that begins in lived experience, on farms, in classrooms, clinics and communities, and builds technology from there. These are not abstract proposals. They are tools, models and programmes shaped by the people they are meant to serve.',
         'Our curator and editor, Rebecca Ryakitimbo, frames the collection as both a record and an invitation: an emerging archive of African women’s thinking, research and technological practice for future generations to encounter, contest and build upon. The fellows do not claim a singular definition of African AI, and that plurality is itself a source of intellectual richness. We have chosen to publish under a Creative Commons licence (CC BY-NC-SA 4.0), permitting the work to be shared, translated and adapted for non-commercial purposes, a decision grounded in knowledge sovereignty and in the recognition of African women’s intellectual and creative labour.',
         'In this sense, the anthology is the mission of ASAI. We exist to equip and empower the next generation of African women leaders in AI, organisers, speakers, builders and researchers, with the skills, networks and opportunities to shape AI that works for everyone. Our vision is to be the leading movement of women in Africa redefining the future of AI through leadership, expertise and advocacy for inclusivity. These eleven fellows embody that aspiration beyond the classroom: women who do not wait for technology to be conferred upon them, but who write, build and lead the conversation themselves.',
-        'We want this to be a celebration of the authors and an amplification of their voices. The eleven contributors are Doreen Luhanga, Chinatu Anyanwu, Mary Kama, Jacqueline Jijide, Chidimma Frances, Nwajiunor Edgar-Odurombi, Judith Kavira, Khatali Anne, Kevin Ziyada Aseru, Abigail Emanuel and Ifeoma Quinette Anugwa, and each is introduced in full in the Contributors section below.',
+        'We want this to be a celebration of the authors and an amplification of their voices. The eleven contributors are Doreen Luhanga, Chinatu Anyanwu, Mary Kama, Jacqueline Jijide, Dr.Chidimma Frances, Nwajiunor Edgar-Odurombi, Judith Kavira, Khatali Anne Kago, Kevin Ziyada Aseru, Abigail Emanuel and Ifeoma Quinette Anugwa, and each is introduced in full in the Contributors section below.',
         'To our eleven contributors: Thank you for trusting us with your stories. The future of AI is not predetermined. It is something we can question, negotiate and reimagine together, and you have already begun.'
       ];
     var THEMES = [
@@ -48,10 +48,10 @@
       { name: 'Chinatu Anyanwu', role: 'Computer scientist and lecturer, Nigeria', chapter: 'The Politics of the Algorithm: Questioning Neutrality and Designing for African Realities' },
       { name: 'Mary Kama', role: 'Data scientist, Nigeria', chapter: 'Lived Experience as Innovation: A Climate-Aware AI for Health and Agriculture' },
       { name: 'Jacqueline Jijide', role: 'Development and communications professional, Malawi', chapter: 'From Rural Malawi to Gendering AI: Advocating for Digital Inclusion and Local Knowledge' },
-      { name: 'Chidimma Frances', role: 'Research fellow in agricultural extension, Nigeria', chapter: 'The Feminist Data Gap: Reclaiming Knowledge and Designing Inclusive Agri-Tech' },
+      { name: 'Dr.Chidimma Frances', role: 'Research fellow in agricultural extension, Nigeria', chapter: 'The Feminist Data Gap: Reclaiming Knowledge and Designing Inclusive Agri-Tech' },
       { name: 'Nwajiunor Edgar-Odurombi', role: 'Data scientist, Nigeria', chapter: 'Mapping Inequality: Using Geospatial AI to Reveal Urban Vulnerability and Build with Intention' },
       { name: 'Judith Kavira', role: 'Network and telecommunications engineer, DR Congo', chapter: 'Bridging the Language Barrier: Mentorship and Inclusive AI in a French-Speaking Context' },
-      { name: 'Khatali Anne', role: 'Finance and development economics researcher, Kenya', chapter: 'From Subsistence to Smart Farming: The Urgency of Ground-Up Data for Agricultural AI' },
+      { name: 'Khatali Anne Kago', role: 'Finance and development economics researcher, Kenya', chapter: 'From Subsistence to Smart Farming: The Urgency of Ground-Up Data for Agricultural AI' },
       { name: 'Kevin Ziyada Aseru', role: 'Mobile developer and UI/UX designer, Uganda', chapter: 'Omukazi Aguma: Building Systems That Protect, From GBV Detection to Language Inclusion' },
       { name: 'Abigail Emanuel', role: 'Electrical and computer engineer, Tanzania', chapter: 'From Classroom to Conservation: An African Woman\'s Journey to Building AI for Wildlife Protection' },
       { name: 'Ifeoma Quinette Anugwa', role: 'Agricultural extension lecturer and researcher, Nigeria', chapter: 'Co-Creating Climate Resilience: An AI-Enabled Weather System Built with Women Farmers' }
@@ -64,10 +64,10 @@
       'Chinatu Anyanwu': 'assets/Chinatu.png',
       'Mary Kama': 'assets/MARY_KARMA.png',
       'Jacqueline Jijide': 'assets/JACLKNE JIJIDE.png',
-      'Chidimma Frances': 'assets/chidimma 2.png',
+      'Dr.Chidimma Frances': 'assets/chidimma 2.png',
       'Nwajiunor Edgar-Odurombi': 'assets/Nwajiunor.png',
       'Judith Kavira': 'assets/judith.png',
-      'Khatali Anne': 'assets/Anne_Khatali_transparent.png',
+      'Khatali Anne Kago': 'assets/Anne_Khatali_transparent.png',
       'Kevin Ziyada Aseru': 'assets/Kevin.png',
       'Abigail Emanuel': 'assets/abby.png',
       'Ifeoma Quinette Anugwa': 'assets/Ifeoma_Anugwa__1_.png'
@@ -100,7 +100,14 @@ $('aboutText').innerHTML =
       return '<blockquote class="pull">' + esc(p.slice(1).trim()) + '</blockquote>';
     }
     var cls = i >= SHOW_FIRST ? 'more' : (i === SHOW_FIRST - 1 ? 'fade' : '');
-    return '<p class="' + cls + '">' + esc(p) + '</p>';
+    var html = esc(p);
+    AUTHORS.forEach(function (a) {
+      html = html.split(esc(a.name)).join('<strong class="nm">' + esc(a.name) + '</strong>');
+    });
+    ['Algorithms from the Ground Up: Decolonial and Feminist Interventions', 'The decolonial perspectives', 'The feminist interventions', 'The ground-up practice', 'CC BY-NC-SA 4.0'].forEach(function (k) {
+      html = html.split(esc(k)).join('<strong class="nm">' + esc(k) + '</strong>');
+    });
+    return '<p class="' + cls + '">' + html + '</p>';
   }).join('') +
   '</div>' +
   '<button type="button" class="more-btn" id="moreBtn" aria-expanded="false" aria-controls="aboutBody">' +

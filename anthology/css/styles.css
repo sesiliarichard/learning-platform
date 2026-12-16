@@ -1160,3 +1160,7 @@
   @media (max-width: 860px) {
     .facts { position: static; }
   }
+  .about-body .nm { 
+    font-weight: 600; 
+    color: var(--forest); 
+  }
