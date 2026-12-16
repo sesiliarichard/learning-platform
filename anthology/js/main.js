@@ -12,8 +12,8 @@
       isbn: '',         // optional
       doi: '',          // optional, e.g. 'https://doi.org/...'
       license: 'CC BY-NC-SA 4.0',
-      size: '19.7 MB',       // optional file size shown near the button, e.g. '4.2 MB'
-      pdf: 'https://tnuztjayhzkrjhxjtgkf.supabase.co/storage/v1/object/public/publications/ASAI%20Anthology%20First%20Edition%202026.pdf?download=ASAI-Anthology-First-Edition-2026.pdf',
+      size: '17.76 MB',       // optional file size shown near the button, e.g. '4.2 MB'
+      pdf: 'https://tnuztjayhzkrjhxjtgkf.supabase.co/storage/v1/object/public/publications/ALGORITHMS%20FROM%20THE%20GROUND%20UP%20Decolonial%20and%20Feminist%20Interventions.pdf',
       url: 'https://asai.ksgen.or.tz/anthology/',       // page address for citations; empty uses the address of this page
       siteUrl: 'https://asai.genderingaiconference.org/'       // ASAI website address for the footer link
     };
