@@ -12,7 +12,8 @@
       isbn: '',         // optional
       doi: '',          // optional, e.g. 'https://doi.org/...'
       license: 'CC BY-NC-SA 4.0',
-      size: '17.76 MB',       // optional file size shown near the button, e.g. '4.2 MB'
+      size: '19.76 MB',       // optional file size shown near the button, e.g. '4.2 MB'
+      filename: 'ALGORITHMS FROM THE GROUND UP Decolonial and Feminist Interventions.pdf',   // name the person sees when the file downloads
       pdf: 'https://tnuztjayhzkrjhxjtgkf.supabase.co/storage/v1/object/public/publications/ALGORITHMS%20FROM%20THE%20GROUND%20UP%20Decolonial%20and%20Feminist%20Interventions.pdf',
       url: 'https://asai.ksgen.or.tz/anthology/',       // page address for citations; empty uses the address of this page
       siteUrl: 'https://asai.genderingaiconference.org/'       // ASAI website address for the footer link
@@ -127,8 +128,30 @@ moreBtn.addEventListener('click', function () {
     $('copy').textContent = '© ' + CONFIG.year + ' ' + CONFIG.publisher + '. Licensed under CC BY-NC-SA 4.0. Copyright in individual contributions remains with their authors.';
     $('dlMeta').textContent = [CONFIG.format, CONFIG.size, CONFIG.pages ? CONFIG.pages + ' pages' : ''].filter(Boolean).join(' · ');
     if (CONFIG.siteUrl) $('siteLink').href = CONFIG.siteUrl;
-    document.querySelectorAll('[data-dl]').forEach(function (a) { if (CONFIG.pdf) { a.href = CONFIG.pdf; 
-    a.setAttribute('download', ''); } });
+    document.querySelectorAll('[data-dl]').forEach(function (a) {
+      if (!CONFIG.pdf) return;
+      var fallback = CONFIG.pdf + '?download=' + encodeURIComponent(CONFIG.filename);
+      a.href = fallback;
+      a.removeAttribute('target');
+      a.setAttribute('download', CONFIG.filename);
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        toast('Starting download…');
+        fetch(CONFIG.pdf)
+          .then(function (r) { if (!r.ok) throw new Error('bad response'); return r.blob(); })
+          .then(function (blob) {
+            var u = URL.createObjectURL(blob);
+            var l = document.createElement('a');
+            l.href = u;
+            l.download = CONFIG.filename;
+            document.body.appendChild(l);
+            l.click();
+            l.remove();
+            setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
+          })
+          .catch(function () { window.location.href = fallback; });
+      });
+    });
   
     /* contributors */
     function initials(n) { var p = n.trim().split(/\s+/); return ((p[0] || '')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(); }
