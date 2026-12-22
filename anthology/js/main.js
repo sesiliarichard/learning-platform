@@ -12,8 +12,9 @@
       isbn: '',         // optional
       doi: '',          // optional, e.g. 'https://doi.org/...'
       license: 'CC BY-NC-SA 4.0',
-      size: '19.76 MB',       // optional file size shown near the button, e.g. '4.2 MB'
+      pages: '76',
       filename: 'ALGORITHMS FROM THE GROUND UP Decolonial and Feminist Interventions.pdf',   // name the person sees when the file downloads
+      version: '2',   // change this number every time you re-upload the PDF, so nobody gets the old cached copy
       pdf: 'https://tnuztjayhzkrjhxjtgkf.supabase.co/storage/v1/object/public/publications/ALGORITHMS%20FROM%20THE%20GROUND%20UP%20Decolonial%20and%20Feminist%20Interventions.pdf',
       url: 'https://asai.ksgen.or.tz/anthology/',       // page address for citations; empty uses the address of this page
       siteUrl: 'https://asai.genderingaiconference.org/'       // ASAI website address for the footer link
@@ -130,14 +131,15 @@ moreBtn.addEventListener('click', function () {
     if (CONFIG.siteUrl) $('siteLink').href = CONFIG.siteUrl;
     document.querySelectorAll('[data-dl]').forEach(function (a) {
       if (!CONFIG.pdf) return;
-      var fallback = CONFIG.pdf + '?download=' + encodeURIComponent(CONFIG.filename);
+      var fileUrl = CONFIG.pdf + '?v=' + encodeURIComponent(CONFIG.version);
+      var fallback = fileUrl + '&download=' + encodeURIComponent(CONFIG.filename);
       a.href = fallback;
       a.removeAttribute('target');
       a.setAttribute('download', CONFIG.filename);
       a.addEventListener('click', function (e) {
         e.preventDefault();
         toast('Starting download…');
-        fetch(CONFIG.pdf)
+        fetch(fileUrl)
           .then(function (r) { if (!r.ok) throw new Error('bad response'); return r.blob(); })
           .then(function (blob) {
             var u = URL.createObjectURL(blob);
